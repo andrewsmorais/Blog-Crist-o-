@@ -24,4 +24,8 @@ export const novosArtigos = Object.entries(modules)
       Body: mod.default,
     };
   })
-  .sort((a, b) => (b.dateISO + b.slug).localeCompare(a.dateISO + a.slug));
+  .sort((a, b) => {
+    const ka = a.dateISO + a.slug;
+    const kb = b.dateISO + b.slug;
+    return kb > ka ? 1 : kb < ka ? -1 : 0;
+  });

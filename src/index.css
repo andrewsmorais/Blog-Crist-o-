@@ -472,9 +472,11 @@ img {
   gap: 32px;
   padding: 60px 32px;
 }
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-col-title {
   font-family: var(--font-title);
   font-size: 1.125rem;
+  font-weight: 700;
   margin-bottom: 24px;
   color: #fff;
   border-bottom: 2px solid var(--color-link);
@@ -485,6 +487,7 @@ img {
 .footer-logo {
   font-family: var(--font-title);
   font-size: 1.25rem;
+  font-weight: 700;
   margin-bottom: 12px;
   color: #fff;
 }
@@ -597,7 +600,8 @@ img {
   .footer-grid {
     text-align: center;
   }
-  .footer-col h4 {
+  .footer-col h4,
+  .footer-col .footer-col-title {
     margin-left: auto;
     margin-right: auto;
     display: table;
@@ -647,6 +651,7 @@ img {
 .split-card-content {
   padding: 0 24px;
 }
+.split-card h3,
 .split-card h4 {
   font-family: var(--font-title);
   font-size: 1.5rem;
@@ -658,7 +663,7 @@ img {
   font-size: 0.85rem;
   margin-bottom: 16px;
   margin-top: 0;
-  color: #888;
+  color: #595959;
 }
 .split-card p {
   color: var(--text-secondary);

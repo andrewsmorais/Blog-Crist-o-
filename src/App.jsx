@@ -349,7 +349,8 @@ function App({ ssrPath } = {}) {
   }, [currentHeroIndex]);
   const goHero = (delta) => setCurrentHeroIndex((i) => (i + delta + heroArticles.length) % heroArticles.length);
   const rawPath = ssrPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
-  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  const normalizedPath = rawPath.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+  const path = normalizedPath.length > 1 ? normalizedPath.replace(/\/+$/, '') : (normalizedPath || '/');
   const novoArtigo = novosArtigos.find(a => a.link === path);
 
 
@@ -7936,7 +7937,7 @@ function App({ ssrPath } = {}) {
               <RelatedArticles currentLink="/antes-ler-comentario-pensar-por-si-mesmo-estudo-biblico" category="Devocionais" />
            </main>
          ) : isHome ? (
-          <>
+          <main>
             <h1 className="sr-only">Soli Deo Gloria: estudos bíblicos, teologia reformada, devocionais e testemunhos cristãos</h1>
             {/* PRIMEIRA DOBRA (HERO MAGAZINE) - 60 / 20 / 20 */}
             <section className="section-mb">
@@ -7979,7 +7980,7 @@ function App({ ssrPath } = {}) {
                   <a href="/cinco-solas-relevancia-hoje-reforma-protestante" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/cinco_solas.webp" alt="As Cinco Solas e Sua Relevância Hoje" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma que Ainda Transformam Vidas</h4>
+                      <h3>As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma que Ainda Transformam Vidas</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Efésios 2:8</div>
                       <p>
                         Conheça os cinco pilares que sustentaram a Reforma Protestante no século XVI e entenda por que Sola Scriptura, Sola Fide, Sola Gratia, Solus Christus e Soli Deo Gloria ainda são essenciais para a fé cristã autêntica nos dias de hoje.
@@ -7991,7 +7992,7 @@ function App({ ssrPath } = {}) {
                   <a href="/ana-mae-orou-chorou-gerou-profeta-samuel" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/ana_orando.webp" alt="Ana: A Mãe que Orou, Chorou e Gerou um Profeta" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>Ana: A Mãe que Orou, Chorou e Gerou um Profeta</h4>
+                      <h3>Ana: A Mãe que Orou, Chorou e Gerou um Profeta</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 16</div>
                       <p>
                         A história emocionante de uma mulher cujo ventre estava fechado, mas cujo clamor rasgou os céus. Descubra como a oração sincera e a entrega total de Ana resultaram no nascimento de um dos maiores profetas de Israel.
@@ -8027,7 +8028,7 @@ function App({ ssrPath } = {}) {
                   <a href="/amor-aos-inimigos-chamado-radical-jesus-sermao-monte-mateus-5-43-48" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/amor_aos_inimigos.webp" alt="O Amor aos Inimigos (Mateus 5:43-48)" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h4>
+                      <h3>O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Mateus 5:44</div>
                     </div>
                   </a>
@@ -8036,7 +8037,7 @@ function App({ ssrPath } = {}) {
                   <a href="/o-que-nao-e-discipulado-3-erros-distorcem-chamado-jesus" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/discipulado_3_erros.webp" alt="O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h4>
+                      <h3>O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Mateus 28:19-20</div>
                     </div>
                   </a>
@@ -8045,7 +8046,7 @@ function App({ ssrPath } = {}) {
                   <a href="/artigo/sarca-ardente" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/sarca-ardente.webp" alt="A Sarça Ardente" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h4>
+                      <h3>A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Gálatas 5:1</div>
                     </div>
                   </a>
@@ -8054,7 +8055,7 @@ function App({ ssrPath } = {}) {
                   <a href="/ester-rainha-salvou-povo-deus-age-sombras" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/ester_rainha.webp" alt="Rainha Ester" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>Ester: A Rainha que Salvou um Povo</h4>
+                      <h3>Ester: A Rainha que Salvou um Povo</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 1</div>
                     </div>
                   </a>
@@ -8063,7 +8064,7 @@ function App({ ssrPath } = {}) {
                   <a href="/carta-galatas-liberdade-crista-estudo-completo" style={{textDecoration: 'none', color: 'inherit'}}>
                     <img src="/galatas.webp" alt="A Carta aos Gálatas e a Liberdade Cristã" loading="lazy" />
                     <div className="split-card-content">
-                      <h4>A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça Contra o Legalismo</h4>
+                      <h3>A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça Contra o Legalismo</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 3:10</div>
                       <p>
                         Um estudo profundo da epístola de Paulo aos Gálatas, explorando a doutrina da justificação pela fé, a liberdade cristã e os perigos do legalismo. Descubra como o Evangelho da graça nos liberta do jugo da lei.
@@ -8148,7 +8149,7 @@ function App({ ssrPath } = {}) {
             </section>
             
             <Newsletter />
-          </>
+          </main>
         ) : novoArtigo ? (
           <NovoArtigo artigo={novoArtigo} />
         ) : (
@@ -8163,8 +8164,8 @@ function App({ ssrPath } = {}) {
         <div className="container footer-grid">
           {/* Bloco 1: Sobre o Portal */}
           <div className="footer-col footer-about">
-            <h4>Sobre o Portal</h4>
-            <h5 className="footer-logo">Soli Deo Gloria</h5>
+            <div className="footer-col-title">Sobre o Portal</div>
+            <div className="footer-logo">Soli Deo Gloria</div>
             <p>
               Um portal dedicado ao estudo profundo das Escrituras Sagradas, Teologia Sistemática, Apologética e Devocionais edificantes. Nosso compromisso é com a fidelidade bíblica e a proclamação da soberania de Deus em todas as esferas da vida.
             </p>
@@ -8172,7 +8173,7 @@ function App({ ssrPath } = {}) {
           
           {/* Bloco 2: Links Úteis */}
           <div className="footer-col">
-            <h4>Links Úteis</h4>
+            <div className="footer-col-title">Links Úteis</div>
             <ul className="footer-links">
               <li><a href="/sobre">Quem Somos / Sobre Nós</a></li>
               <li><a href="/contato">Contato</a></li>
@@ -8182,7 +8183,7 @@ function App({ ssrPath } = {}) {
           
           {/* Bloco 3: Legal e Privacidade */}
           <div className="footer-col">
-            <h4>Legal e Privacidade</h4>
+            <div className="footer-col-title">Legal e Privacidade</div>
             <ul className="footer-links">
               <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
               <li><a href="/termos-de-uso">Termos de Uso</a></li>
