@@ -6643,227 +6643,325 @@ function App({ ssrPath } = {}) {
          ) : isHome ? (
           <main>
             <h1 className="sr-only">Soli Deo Gloria: estudos bíblicos, teologia reformada, devocionais e testemunhos cristãos</h1>
-            {/* PRIMEIRA DOBRA (HERO MAGAZINE) - 60 / 20 / 20 */}
-            <section className="section-mb">
-              <div className="hero-main" style={{ marginBottom: '80px', position: 'relative' }}>
-                <a href={heroArticles[currentHeroIndex].link} className="hero-main-link" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src={heroArticles[currentHeroIndex].image} alt={heroArticles[currentHeroIndex].title} className="img-ph" fetchPriority="high" />
-                  <div className="hero-main-text" style={{display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-                    <span className="cat-tag">{heroArticles[currentHeroIndex].tag}</span>
-                    <h2 className="hero-title" style={{marginTop: '10px'}}>{heroArticles[currentHeroIndex].title}</h2>
-                    <p className="excerpt">
-                      {heroArticles[currentHeroIndex].excerpt}
-                    </p>
-                    <div className="meta">📖 <strong>Texto Base:</strong> {heroArticles[currentHeroIndex].meta}</div>
-                  </div>
-                </a>
-                <div className="hero-arrows">
-                  <button type="button" className="hero-arrow" aria-label="Artigo anterior" onClick={() => goHero(-1)}>&#8249;</button>
-                  <button type="button" className="hero-arrow" aria-label="Próximo artigo" onClick={() => goHero(1)}>&#8250;</button>
+
+            {/* PRIMEIRA DOBRA — LAYOUT REVISTA EM 3 COLUNAS */}
+            <section className="hague-hero-section">
+              <div className="hague-hero-grid">
+
+                {/* COLUNA ESQUERDA: 2 ARTIGOS EMPILHADOS */}
+                <div className="hague-hero-left">
+                  <article className="hague-side-card">
+                    <a href="/cinco-solas-relevancia-hoje-reforma-protestante">
+                      <img src="/cinco_solas.webp" alt="As Cinco Solas e Sua Relevância Hoje" className="hague-side-img" loading="eager" width="600" height="375" />
+                      <span className="hague-cat">Estudos Bíblicos</span>
+                      <h2 className="hague-side-title">As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma</h2>
+                      <div className="hague-meta">Texto Base: Efésios 2:8</div>
+                    </a>
+                  </article>
+
+                  <article className="hague-side-card">
+                    <a href="/ana-mae-orou-chorou-gerou-profeta-samuel">
+                      <img src="/ana_orando.webp" alt="Ana: A Mãe que Orou, Chorou e Gerou um Profeta" className="hague-side-img" loading="lazy" width="600" height="375" />
+                      <span className="hague-cat">Personagens Bíblicos</span>
+                      <h2 className="hague-side-title">Ana: A Mãe que Orou, Chorou e Gerou um Profeta</h2>
+                      <div className="hague-meta">Texto Base: 1 Samuel 1:10-20</div>
+                    </a>
+                  </article>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', position: 'absolute', bottom: '-30px', left: '0', right: '0' }}>
-                  {heroArticles.map((_, index) => (
-                    <span 
-                      key={index}
-                      onClick={() => setCurrentHeroIndex(index)}
-                      style={{
-                        width: '12px', 
-                        height: '12px', 
-                        borderRadius: '50%', 
-                        backgroundColor: index === currentHeroIndex ? '#111' : '#ccc',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.3s ease'
-                      }}
-                    />
+
+                {/* COLUNA CENTRAL: ARTIGO PRINCIPAL EM DESTAQUE */}
+                <div className="hague-hero-center">
+                  <div className="hague-hero-media">
+                    <a href={heroArticles[currentHeroIndex].link} className="hague-hero-center-link" aria-label={heroArticles[currentHeroIndex].title}>
+                      <img
+                        src={heroArticles[currentHeroIndex].image}
+                        alt={heroArticles[currentHeroIndex].title}
+                        className="hague-hero-img"
+                        fetchPriority="high"
+                        width="1200"
+                        height="750"
+                      />
+                    </a>
+                    <div className="hague-hero-arrows">
+                      <button type="button" className="hero-arrow" aria-label="Artigo anterior" onClick={() => goHero(-1)}>&#8249;</button>
+                      <button type="button" className="hero-arrow" aria-label="Próximo artigo" onClick={() => goHero(1)}>&#8250;</button>
+                    </div>
+                  </div>
+
+                  <div className="hague-hero-body">
+                    <a href={heroArticles[currentHeroIndex].link} className="hague-hero-center-link">
+                      <span className="hague-cat">{heroArticles[currentHeroIndex].tag}</span>
+                      <h2 className="hague-hero-title">{heroArticles[currentHeroIndex].title}</h2>
+                      <p className="hague-hero-excerpt">{heroArticles[currentHeroIndex].excerpt}</p>
+                      <div className="hague-meta">Texto Base: <strong>{heroArticles[currentHeroIndex].meta}</strong></div>
+                    </a>
+
+                    <div className="hague-hero-dots" role="group" aria-label="Destaques da página inicial">
+                      {heroArticles.map((art, index) => (
+                        <button
+                          key={art.link}
+                          type="button"
+                          aria-label={`Ver destaque ${index + 1}: ${art.title}`}
+                          aria-pressed={index === currentHeroIndex}
+                          className={`hague-hero-dot${index === currentHeroIndex ? ' active' : ''}`}
+                          onClick={() => setCurrentHeroIndex(index)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* COLUNA DIREITA: LISTA DE RECENTES COM MINIATURA */}
+                <aside className="hague-hero-right" aria-label="Artigos mais recentes">
+                  <h2 className="hague-col-heading">Recentes</h2>
+                  <div className="hague-latest-list">
+                    {novosArtigos.slice(0, 5).map((art) => (
+                      <a key={art.slug} href={art.link} className="hague-latest-item">
+                        <div className="hague-latest-text">
+                          <h3 className="hague-latest-title">{art.title}</h3>
+                          <div className="hague-meta">{art.dateText}</div>
+                        </div>
+                        <img src={art.image} alt={art.title} className="hague-latest-thumb" loading="lazy" width="164" height="120" />
+                      </a>
+                    ))}
+                  </div>
+                </aside>
+
+              </div>
+            </section>
+
+            {/* SEÇÃO 1: ESTUDOS BÍBLICOS (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Estudos Bíblicos</h2>
+                <a href="/estudos-biblicos" className="hague-view-all">Ver todos »</a>
+              </div>
+              <div className="hague-grid-4">
+                <article className="hague-card">
+                  <a href="/amor-aos-inimigos-chamado-radical-jesus-sermao-monte-mateus-5-43-48">
+                    <img src="/amor_aos_inimigos.webp" alt="O Amor aos Inimigos (Mateus 5:43-48)" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Estudos Bíblicos</span>
+                    <h3 className="hague-card-title">O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h3>
+                    <div className="hague-meta">Texto Base: Mateus 5:44</div>
+                    <p className="hague-excerpt">Como amar quem nos persegue não é emoção, mas ação — e por que esse mandamento revela a maturidade espiritual e o testemunho do Reino.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/o-que-nao-e-discipulado-3-erros-distorcem-chamado-jesus">
+                    <img src="/discipulado_3_erros.webp" alt="O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Estudos Bíblicos</span>
+                    <h3 className="hague-card-title">O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h3>
+                    <div className="hague-meta">Texto Base: Mateus 28:19-20</div>
+                    <p className="hague-excerpt">Como o conceito bíblico de fazer discípulos foi sequestrado por métodos humanos — e como voltar ao modelo de Cristo.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/carta-galatas-liberdade-crista-estudo-completo">
+                    <img src="/galatas.webp" alt="A Carta aos Gálatas e a Liberdade Cristã" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Estudos Bíblicos</span>
+                    <h3 className="hague-card-title">A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça</h3>
+                    <div className="hague-meta">Texto Base: Gálatas 5:1</div>
+                    <p className="hague-excerpt">Um estudo profundo da epístola de Paulo aos Gálatas sobre justificação pela fé, liberdade cristã e os perigos do legalismo.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/artigo/sarca-ardente">
+                    <img src="/sarca-ardente.webp" alt="A Sarça Ardente" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Estudos Bíblicos</span>
+                    <h3 className="hague-card-title">A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h3>
+                    <div className="hague-meta">Texto Base: Êxodo 3:1-14</div>
+                    <p className="hague-excerpt">Como Deus transforma um fugitivo em libertador e o que a sarça que ardia sem se consumir revela sobre a presença divina.</p>
+                  </a>
+                </article>
+              </div>
+            </section>
+
+            {/* SEÇÃO 2: DEVOCIONAIS (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Devocionais</h2>
+                <a href="/devocionais" className="hague-view-all">Ver todos »</a>
+              </div>
+              <div className="hague-grid-4">
+                <article className="hague-card">
+                  <a href="/artigo/sermao-do-monte">
+                    <img src="/sermao-do-monte.webp" alt="Sermão do Monte" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Devocionais</span>
+                    <h3 className="hague-card-title">Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino</h3>
+                    <div className="hague-meta">Texto Base: Mateus 5:1-12</div>
+                    <p className="hague-excerpt">Jesus estabeleceu os valores de um novo Reino e inverteu a lógica do mundo nas bem-aventuranças.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/silencio-deus-dificuldades-charles-spurgeon">
+                    <img src="/silence_of_god.webp" alt="O Silêncio de Deus" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Devocionais</span>
+                    <h3 className="hague-card-title">O Silêncio de Deus nas Dificuldades: Confiando no Caráter do Senhor</h3>
+                    <div className="hague-meta">Texto Base: Jó 42:2</div>
+                    <p className="hague-excerpt">Quando clamamos e parecemos não ouvir resposta, aprendemos a confiar no caráter revelado do Senhor acima dos sentimentos.</p>
+                  </a>
+                </article>
+                {novosArtigos
+                  .filter(a => a.category === 'Devocionais' && !novosArtigos.slice(0, 5).some(r => r.slug === a.slug))
+                  .slice(0, 2)
+                  .map(art => (
+                    <article className="hague-card" key={art.slug}>
+                      <a href={art.link}>
+                        <img src={art.image} alt={art.title} className="hague-card-img" loading="lazy" width="600" height="375" />
+                        <span className="hague-cat">{art.category}</span>
+                        <h3 className="hague-card-title">{art.title}</h3>
+                        <div className="hague-meta">{art.dateText}</div>
+                        <p className="hague-excerpt">{art.excerpt}</p>
+                      </a>
+                    </article>
                   ))}
-                </div>
-              </div>
-
-              <div className="hero-bottom-articles">
-                <div className="split-card">
-                  <a href="/cinco-solas-relevancia-hoje-reforma-protestante" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/cinco_solas.webp" alt="As Cinco Solas e Sua Relevância Hoje" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma que Ainda Transformam Vidas</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> Efésios 2:8</div>
-                      <p>
-                        Conheça os cinco pilares que sustentaram a Reforma Protestante no século XVI e entenda por que Sola Scriptura, Sola Fide, Sola Gratia, Solus Christus e Soli Deo Gloria ainda são essenciais para a fé cristã autêntica nos dias de hoje.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-                <div className="split-card">
-                  <a href="/ana-mae-orou-chorou-gerou-profeta-samuel" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/ana_orando.webp" alt="Ana: A Mãe que Orou, Chorou e Gerou um Profeta" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>Ana: A Mãe que Orou, Chorou e Gerou um Profeta</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 16</div>
-                      <p>
-                        A história emocionante de uma mulher cujo ventre estava fechado, mas cujo clamor rasgou os céus. Descubra como a oração sincera e a entrega total de Ana resultaram no nascimento de um dos maiores profetas de Israel.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-            </section>
-
-
-            {novosArtigos.length > 0 && (
-              <section className="section-mb">
-                <div className="section-title-wrap">
-                  <h2>Novos Artigos</h2>
-                </div>
-                <div className="grid-3">
-                  <NovosArtigosCards limite={6} />
-                </div>
-              </section>
-            )}
-
-            {/* SEÇÃO 1: ESTUDOS BÍBLICOS */}
-            <section className="section-mb">
-              <div className="section-title-wrap">
-                <h2>Estudos Bíblicos</h2>
-                <a href="/estudos-biblicos">Ver todos →</a>
-              </div>
-              
-              <div className="grid-2">
-                <div className="split-card">
-                  <a href="/amor-aos-inimigos-chamado-radical-jesus-sermao-monte-mateus-5-43-48" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/amor_aos_inimigos.webp" alt="O Amor aos Inimigos (Mateus 5:43-48)" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> Mateus 5:44</div>
-                      <p>
-                        Como amar quem nos persegue não é emoção, mas ação — e por que esse mandamento revela a maturidade espiritual e o testemunho do Reino.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-                <div className="split-card">
-                  <a href="/o-que-nao-e-discipulado-3-erros-distorcem-chamado-jesus" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/discipulado_3_erros.webp" alt="O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> Mateus 28:19-20</div>
-                      <p>
-                        Como o conceito bíblico de fazer discípulos foi sequestrado por métodos humanos — e como voltar ao modelo de Cristo.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-                <div className="split-card">
-                  <a href="/artigo/sarca-ardente" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/sarca-ardente.webp" alt="A Sarça Ardente" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> Gálatas 5:1</div>
-                      <p>
-                        Como Deus transforma um fugitivo em libertador e o que a sarça que ardia sem se consumir revela sobre a presença divina.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-                <div className="split-card">
-                  <a href="/ester-rainha-salvou-povo-deus-age-sombras" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/ester_rainha.webp" alt="Rainha Ester" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>Ester: A Rainha que Salvou um Povo</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 1</div>
-                      <p>
-                        Como uma jovem judia chegou ao trono persa e arriscou a vida para salvar seu povo da destruição, revelando a providência de Deus.
-                      </p>
-                    </div>
-                  </a>
-                </div>
-                <div className="split-card">
-                  <a href="/carta-galatas-liberdade-crista-estudo-completo" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/galatas.webp" alt="A Carta aos Gálatas e a Liberdade Cristã" loading="lazy" />
-                    <div className="split-card-content">
-                      <h3>A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça Contra o Legalismo</h3>
-                      <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 3:10</div>
-                      <p>
-                        Um estudo profundo da epístola de Paulo aos Gálatas, explorando a doutrina da justificação pela fé, a liberdade cristã e os perigos do legalismo. Descubra como o Evangelho da graça nos liberta do jugo da lei.
-                      </p>
-                    </div>
-                  </a>
-                </div>
               </div>
             </section>
 
-            {/* SEÇÃO 2: DEVOCIONAIS */}
-            <section className="section-mb">
-              <div className="section-title-wrap">
-                <h2>Devocionais</h2>
-                <a href="/devocionais">Ver todos →</a>
+            {/* SEÇÃO 3: PERSONAGENS BÍBLICOS (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Personagens Bíblicos</h2>
+                <a href="/personagens-biblicos" className="hague-view-all">Ver todos »</a>
               </div>
-              
-              <div className="grid-3">
-                <div className="grid-3-item">
-                  <a href="/artigo/sermao-do-monte" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/sermao-do-monte.webp" alt="Sermão do Monte" className="img-ph" loading="lazy" />
-                    <h3>Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino</h3>
-                    <p>Jesus estabeleceu a constituição de um novo Reino e inverteu a lógica do mundo...</p>
-                    <div className="meta">📖 <strong>Texto Base:</strong> Romanos 1:17</div>
+              <div className="hague-grid-4">
+                <article className="hague-card">
+                  <a href="/ester-rainha-salvou-povo-deus-age-sombras">
+                    <img src="/ester_rainha.webp" alt="Ester: A Rainha que Salvou um Povo" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Personagens Bíblicos</span>
+                    <h3 className="hague-card-title">Ester: A Rainha que Salvou um Povo</h3>
+                    <div className="hague-meta">Texto Base: Ester 4:14</div>
+                    <p className="hague-excerpt">Como uma jovem judia chegou ao trono persa e arriscou a vida para salvar seu povo, revelando a providência de Deus.</p>
                   </a>
-                </div>
-                <div className="grid-3-item">
-                  <a href="/silencio-deus-dificuldades-charles-spurgeon" style={{textDecoration: 'none', color: 'inherit'}}>
-                    <img src="/silence_of_god.webp" alt="O Silêncio de Deus" className="img-ph" loading="lazy" />
-                    <h3>O Silêncio de Deus nas Dificuldades: Confiando no Caráter Revelado do Senhor</h3>
-                    <p>Quando clamamos e parecemos não ouvir resposta, devemos confiar no caráter revelado do Senhor ao invés de nossos sentimentos...</p>
-                    <div className="meta">📖 <strong>Texto Base:</strong> Jó 42:2</div>
+                </article>
+                <article className="hague-card">
+                  <a href="/elias-jornada-completa-profeta-de-fogo-gileade-carro-de-fogo">
+                    <img src="/elias_fogo_ceu.webp" alt="Elias: A Jornada Completa do Profeta de Fogo" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Personagens Bíblicos</span>
+                    <h3 className="hague-card-title">Elias: A Jornada Completa do Profeta de Fogo</h3>
+                    <div className="hague-meta">Texto Base: 1 Reis 18:39</div>
+                    <p className="hague-excerpt">Origem, milagres, momentos de esgotamento e o legado fiel do profeta que confrontou a idolatria em Israel.</p>
                   </a>
-                </div>
+                </article>
+                <article className="hague-card">
+                  <a href="/pastor-conquistou-trono-jornada-davi-belem-jerusalem">
+                    <img src="/davi_pastor.webp" alt="Davi: O Pastor que Conquistou o Trono" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Personagens Bíblicos</span>
+                    <h3 className="hague-card-title">Davi: O Pastor que Conquistou o Trono</h3>
+                    <div className="hague-meta">Texto Base: 1 Samuel 16:7</div>
+                    <p className="hague-excerpt">Dos campos de Belém ao trono de Jerusalém: fé, quedas, arrependimento e a aliança que aponta para Cristo.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/paulo-tarso-apostolo-nacoes">
+                    <img src="/paulo_de_tarso.webp" alt="Paulo de Tarso: O Apóstolo das Nações" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Personagens Bíblicos</span>
+                    <h3 className="hague-card-title">Paulo de Tarso: O Apóstolo das Nações</h3>
+                    <div className="hague-meta">Texto Base: Atos 9:15</div>
+                    <p className="hague-excerpt">De perseguidor da igreja a missionário incansável: a conversão e o ministério do apóstolo que levou o evangelho aos gentios.</p>
+                  </a>
+                </article>
               </div>
             </section>
 
-
-            {/* SEÇÃO 3: CATEGORY SPLIT (TEOLOGIA / DOGMÁTICA) */}
-            <section className="section-mb">
-              <div className="split-category-grid">
-                
-                {/* COLUNA 1: TEOLOGIA */}
-                <div className="split-column">
-                  <div className="cat-header-split">
-                    <h3>TEOLOGIA</h3>
-                  </div>
-                  <div className="split-card">
-                    <img src="/eleicao.webp" alt="A Doutrina da Eleição Incondicional" loading="lazy" />
-                    <div className="split-card-content">
-                      <h4>A Doutrina da Eleição Incondicional</h4>
-                      <div className="meta">JOÃO CALVINO</div>
-                      <p>
-                        Um exame profundo de Efésios 1 e Romanos 9, demonstrando que a escolha salvífica 
-                        de Deus repousa inteiramente em Sua graça soberana e beneplácito, sem qualquer 
-                        previsão de mérito ou fé humana.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* COLUNA 2: DOGMÁTICA */}
-                <div className="split-column">
-                  <div className="cat-header-split">
-                    <h3>DOGMÁTICA</h3>
-                  </div>
-                  <div className="split-card">
-                    <img src="/trindade.webp" alt="A Trindade: Um só Deus em Três Pessoas" loading="lazy" />
-                    <div className="split-card-content">
-                      <h4>A Trindade: Um só Deus em Três Pessoas</h4>
-                      <div className="meta">R.C. SPROUL</div>
-                      <p>
-                        A doutrina da Trindade afirma que há um só Deus, eternamente subsistente em 
-                        três pessoas distintas: o Pai, o Filho e o Espírito Santo. Uma reflexão sobre 
-                        o maior mistério e fundamento da fé cristã.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
+            {/* SEÇÃO 4: TESTEMUNHOS (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Testemunhos</h2>
+                <a href="/testemunhos" className="hague-view-all">Ver todos »</a>
+              </div>
+              <div className="hague-grid-4">
+                {novosArtigos
+                  .filter(a => a.category === 'Testemunhos')
+                  .slice(0, 4)
+                  .map(art => (
+                    <article className="hague-card" key={art.slug}>
+                      <a href={art.link}>
+                        <img src={art.image} alt={art.title} className="hague-card-img" loading="lazy" width="600" height="375" />
+                        <span className="hague-cat">{art.category}</span>
+                        <h3 className="hague-card-title">{art.title}</h3>
+                        <div className="hague-meta">{art.dateText}</div>
+                        <p className="hague-excerpt">{art.excerpt}</p>
+                      </a>
+                    </article>
+                  ))}
               </div>
             </section>
-            
+
+            {/* SEÇÃO 5: ATIVIDADES BÍBLICAS INFANTIS (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Atividades Bíblicas Infantis</h2>
+                <a href="/atividades-biblicas-infantis" className="hague-view-all">Ver todos »</a>
+              </div>
+              <div className="hague-grid-4">
+                {novosArtigos
+                  .filter(a => a.category === 'Atividades Bíblicas Infantis' && !novosArtigos.slice(0, 5).some(r => r.slug === a.slug))
+                  .slice(0, 4)
+                  .map(art => (
+                    <article className="hague-card" key={art.slug}>
+                      <a href={art.link}>
+                        <img src={art.image} alt={art.title} className="hague-card-img" loading="lazy" width="600" height="375" />
+                        <span className="hague-cat">{art.category}</span>
+                        <h3 className="hague-card-title">{art.title}</h3>
+                        <div className="hague-meta">{art.dateText}</div>
+                        <p className="hague-excerpt">{art.excerpt}</p>
+                      </a>
+                    </article>
+                  ))}
+              </div>
+            </section>
+
+            {/* SEÇÃO 6: TEOLOGIA & DOGMÁTICA (4 COLUNAS) */}
+            <section className="hague-section">
+              <div className="hague-section-head">
+                <h2 className="hague-section-title">Teologia &amp; Dogmática</h2>
+                <a href="/estudos-biblicos" className="hague-view-all">Ver todos »</a>
+              </div>
+              <div className="hague-grid-4">
+                <article className="hague-card">
+                  <a href="/doutrina-eleicao-incondicional-efesios-romanos">
+                    <img src="/eleicao.webp" alt="A Doutrina da Eleição Incondicional" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Teologia</span>
+                    <h3 className="hague-card-title">A Doutrina da Eleição Incondicional</h3>
+                    <div className="hague-meta">Texto Base: Efésios 1:4-5</div>
+                    <p className="hague-excerpt">Um exame de Efésios 1 e Romanos 9 mostrando que a escolha salvífica de Deus repousa em Sua graça soberana, sem mérito humano.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/trindade-um-so-deus-tres-pessoas-estudo-completo">
+                    <img src="/trindade.webp" alt="A Trindade: Um Só Deus em Três Pessoas" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Dogmática</span>
+                    <h3 className="hague-card-title">A Trindade: Um Só Deus em Três Pessoas</h3>
+                    <div className="hague-meta">Texto Base: Mateus 28:19</div>
+                    <p className="hague-excerpt">A doutrina bíblica de um só Deus eternamente subsistente em três pessoas distintas: Pai, Filho e Espírito Santo.</p>
+                  </a>
+                </article>
+                <article className="hague-card">
+                  <a href="/santificacao-obra-vida-inteira-estudo">
+                    <img src="/santificacao.webp" alt="Santificação: Uma Obra de Uma Vida Inteira" className="hague-card-img" loading="lazy" width="600" height="375" />
+                    <span className="hague-cat">Teologia</span>
+                    <h3 className="hague-card-title">Santificação: Uma Obra de Uma Vida Inteira</h3>
+                    <div className="hague-meta">Texto Base: 1 Tessalonicenses 4:3</div>
+                    <p className="hague-excerpt">Entenda como o Espírito Santo transforma o caráter do crente passo a passo ao longo de toda a caminhada cristã.</p>
+                  </a>
+                </article>
+                {novosArtigos
+                  .filter(a => a.slug === 'o-que-significa-ser-evangelico-identidade-discipulado')
+                  .map(art => (
+                    <article className="hague-card" key={art.slug}>
+                      <a href={art.link}>
+                        <img src={art.image} alt={art.title} className="hague-card-img" loading="lazy" width="600" height="375" />
+                        <span className="hague-cat">Teologia</span>
+                        <h3 className="hague-card-title">{art.title}</h3>
+                        <div className="hague-meta">{art.dateText}</div>
+                        <p className="hague-excerpt">{art.excerpt}</p>
+                      </a>
+                    </article>
+                  ))}
+              </div>
+            </section>
+
             <Newsletter />
           </main>
         ) : novoArtigo ? (
