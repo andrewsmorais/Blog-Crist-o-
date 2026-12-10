@@ -1460,3 +1460,177 @@ h1, .article-content h1, .privacy-policy-content h1, .hero-main h1, .hero-main .
     gap: 28px;
   }
 }
+
+/* =========================================================
+   PÁGINAS DE CATEGORIA DO MENU — HARMONIA SEM ESPAÇO BRANCO
+   ========================================================= */
+.cat-page-head {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+}
+
+.cat-page-h1 {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cat-page-sub {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  color: #4a4a4a;
+  line-height: 1.65;
+  max-width: 780px;
+}
+
+/* Versão 2 colunas (usada em categorias com 4 ou 5 artigos, ex.: Notícias) */
+.cat-mag-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 0;
+  align-items: start;
+}
+
+.cat-mag-2col-main {
+  padding-right: 32px;
+}
+
+.cat-mag-2col-side {
+  padding-left: 28px;
+  border-left: 1px solid var(--border-color);
+}
+
+.cat-mag-2col-side .hague-latest-excerpt {
+  font-size: 0.82rem;
+  color: #4a4a4a;
+  line-height: 1.45;
+  margin: 4px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hague-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .cat-mag-2col {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cat-mag-2col-main {
+    padding-right: 0;
+  }
+
+  .cat-mag-2col-side {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .hague-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hague-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* =========================================================
+   ELEMENTOS RICOS NOS ARTIGOS (TABELAS, BOXES, CHECKLISTS)
+   ========================================================= */
+.article-content ul.article-check-list {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.article-content ul.article-check-list li {
+  margin-bottom: 10px;
+  line-height: 1.65;
+}
+
+.article-table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.article-table th {
+  background: #f5f2ed;
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.article-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: #444444;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.article-table tr:last-child td {
+  border-bottom: none;
+}
+
+.article-verse-box {
+  background: #f8f9fa;
+  border-left: 4px solid #0066cc;
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+  margin: 2rem 0;
+}
+
+.article-verse-box p {
+  margin-bottom: 12px;
+  color: #333333;
+  font-size: 0.98rem;
+}
+
+.article-verse-box p:last-child {
+  margin-bottom: 0;
+}
+
+.article-related-box {
+  background: #faf7f2;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color-link);
+  border-radius: 0 8px 8px 0;
+  padding: 1.4rem 1.5rem;
+  margin: 2rem 0;
+}
+
+.article-related-box h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.article-related-box a {
+  color: var(--color-link);
+  text-decoration: underline;
+}

@@ -3,6 +3,7 @@ import './index.css';
 import Newsletter from './components/Newsletter';
 import VideoEmbed from './components/VideoEmbed';
 import AnaliseSDG from './components/AnaliseSDG';
+import CategoryMagazinePage from './components/CategoryMagazinePage';
 import { novosArtigos, CATEGORY_LINKS } from './artigos/registry';
 
 /* ===== COMPONENTES PROFISSIONAIS REUTILIZÁVEIS ===== */
@@ -272,6 +273,22 @@ function NotFoundPage() {
 
 const heroArticles = [
   {
+    link: "/como-surgiu-o-natal-verdadeira-historia-celebracao",
+    image: "/capas/como-surgiu-o-natal-verdadeira-historia-celebracao.webp",
+    tag: "Estudos Bíblicos",
+    title: "Como Surgiu o Natal? A Verdadeira História Por Trás da Celebração de 25 de Dezembro",
+    excerpt: "Das festividades romanas ao nascimento do Salvador: entenda as origens históricas de 25 de dezembro e o que a Bíblia realmente ensina sobre a encarnação de Cristo.",
+    meta: "Lucas 2:7; João 1:14"
+  },
+  {
+    link: "/jesus-nasceu-no-natal-verdade-biblica-data-nascimento",
+    image: "/capas/jesus-nasceu-no-natal-verdade-biblica-data-nascimento.webp",
+    tag: "Estudos Bíblicos",
+    title: "Jesus Nasceu no Natal? A Verdade Bíblica Sobre a Data do Nascimento de Cristo",
+    excerpt: "O que as Escrituras, o turno de Zacarias, os pastores no campo e a história revelam sobre quando Jesus realmente veio ao mundo.",
+    meta: "Lucas 2:8; João 1:14"
+  },
+  {
     link: "/quando-deus-quebra-artista-formar-pastor-testemunho-samuel-mariano",
     image: "/samuel_mariano_testemunho.webp",
     tag: "Testemunhos",
@@ -328,6 +345,71 @@ const heroArticles = [
     meta: "Jó 42:2"
   },
 ];
+
+// Listas de artigos das páginas de categoria do menu (combinados automaticamente com novosArtigos)
+const legacyEstudosBiblicos = [
+  { link: '/amor-aos-inimigos-chamado-radical-jesus-sermao-monte-mateus-5-43-48', image: '/amor_aos_inimigos.webp', category: 'Estudos Bíblicos', title: 'O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte', excerpt: 'Como amar quem nos persegue não é emoção, mas ação — e por que esse mandamento revela a maturidade espiritual e o testemunho do Reino.', meta: 'Texto Base: Mateus 5:43-48' },
+  { link: '/o-que-nao-e-discipulado-3-erros-distorcem-chamado-jesus', image: '/discipulado_3_erros.webp', category: 'Estudos Bíblicos', title: 'O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus', excerpt: 'Como o conceito bíblico de fazer discípulos foi sequestrado por métodos humanos — e como voltar ao modelo de Cristo.', meta: 'Texto Base: Mateus 28:19-20' },
+  { link: '/cuidado-com-que-deus-desaprova-7-atitudes-proverbios-6', image: '/proverbios_6_deus_desaprova.webp', category: 'Estudos Bíblicos', title: 'Cuidado com o que Deus Desaprova: As 7 Atitudes que o Senhor Detesta', excerpt: 'Um alerta sobre maldade, perversidade e as atitudes sutis que destroem relacionamentos e desagradam ao Senhor.', meta: 'Texto Base: Provérbios 6:16-19' },
+  { link: '/batismo-infantil-certo-confianca-em-cristo-vs-ritual', image: '/batismo_infantil_certo.webp', category: 'Estudos Bíblicos', title: 'Batismo Infantil é Certo? A Confiança em Cristo vs. A Confiança no Ritual', excerpt: 'Uma análise de Gálatas 5 sobre a tendência de depositar fé em rituais, nascimentos ou tradições, em vez de exclusivamente em Jesus.', meta: 'Texto Base: Gálatas 5:1-6' },
+  { link: '/salvacao-nao-se-perde-advertencias-paulo-galatas-5', image: '/salvacao_nao_se_perde.webp', category: 'Estudos Bíblicos', title: 'Salvação Não Se Perde: Entendendo as Advertências de Paulo em Gálatas 5', excerpt: 'Como a doutrina da perseverança dos santos se harmoniza com as severas advertências bíblicas contra a apostasia.', meta: 'Texto Base: Gálatas 5' },
+  { link: '/como-saber-vontade-de-deus-3-principios-praticos', image: '/vontade_de_deus.webp', category: 'Estudos Bíblicos', title: 'Como Saber a Vontade de Deus: 3 Princípios Práticos', excerpt: 'Veja como a Palavra, os dons dados por Deus, as oportunidades e as necessidades ao redor ajudam no discernimento cristão.', meta: 'Texto Base: Salmo 139:13-14' },
+  { link: '/seja-seu-sim-sim-verdade-radical-jesus-integridade-juramentos', image: '/sim_sim_nao_nao.webp', category: 'Estudos Bíblicos', title: '\'Seja o Seu Sim, Sim\': A Verdade Radical de Jesus sobre Integridade', excerpt: 'No Sermão do Monte, Cristo desmascara a hipocrisia e chama seus discípulos a viver com integridade absoluta.', meta: 'Texto Base: Mateus 5:33-37' },
+  { link: '/5-sinais-biblicos-identificar-falsos-lideres-discernimento', image: '/falsos_lideres.webp', category: 'Estudos Bíblicos', title: '5 Sinais Bíblicos para Identificar Falsos Líderes: Discernimento em Tempos de Engano', excerpt: 'Descubra como desenvolver discernimento bíblico para distinguir a voz do Bom Pastor das imitações terrenas.', meta: 'Texto Base: Mateus 7:15-20' },
+  { link: '/5-tipos-pessoas-biblia-orienta-nao-ajudar-limites-saudaveis', image: '/limites_biblicos.webp', category: 'Estudos Bíblicos', title: '5 Tipos de Pessoas que a Bíblia Orienta Não Ajudar: Limites Saudáveis', excerpt: 'Descubra como estabelecer fronteiras bíblicas sem perder o amor e como discernir entre ajudar e habilitar.', meta: 'Texto Base: Mateus 10:16' },
+  { link: '/proverbios-prosperidade-financeira-sabedoria-mordomia-contentamento', image: '/proverbios_financas.webp', category: 'Estudos Bíblicos', title: 'Provérbios e a Prosperidade Financeira: Sabedoria Bíblica', excerpt: 'Descubra como os princípios de Salomão redefinem riqueza, dívidas e generosidade à luz do Reino.', meta: 'Texto Base: Provérbios 10:22' },
+  { link: '/papel-da-mae-segundo-a-biblia-estudo-completo', image: '/maternidade_biblica.webp', category: 'Estudos Bíblicos', title: 'O Papel da Mãe Segundo a Bíblia: Fundamentos e Exemplos', excerpt: 'Como as Escrituras apresentam a maternidade não como busca por perfeição, mas como presença fiel e ensino intencional.', meta: 'Texto Base: Deuteronômio 6' },
+  { link: '/multidao-oposicao-ou-discipulo-quem-segue-jesus-marcos-3', image: '/marcos3_discipulos.webp', category: 'Estudos Bíblicos', title: 'Multidão, Oposição ou Discípulo? Quem Realmente Segue a Jesus em Marcos 3', excerpt: 'Por que estar perto de Jesus nem sempre significa segui-Lo de verdade. Uma análise que desafia sua postura diante do Mestre.', meta: 'Texto Base: Marcos 3' },
+  { link: '/para-onde-vai-alma-cristao-apos-morte-estado-intermediario-ressurreicao', image: '/estado_intermediario.webp', category: 'Estudos Bíblicos', title: 'Para Onde Vai a Alma do Cristão Após a Morte? O Estado Intermediário', excerpt: 'Entenda o que as Escrituras realmente ensinam sobre o destino da alma entre a morte e a ressurreição final.', meta: 'Texto Base: 1 Tessalonicenses 4' },
+  { link: '/cinco-solas-relevancia-hoje-reforma-protestante', image: '/cinco_solas.webp', category: 'Estudos Bíblicos', title: 'As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma', excerpt: 'Conheça os cinco pilares que sacudiram a cristandade no século XVI e entenda por que continuam moldando a fé bíblica até hoje.', meta: 'Texto Base: Efésios 2:8' },
+  { link: '/artigo/sarca-ardente', image: '/sarca-ardente.webp', category: 'Estudos Bíblicos', title: 'A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto', excerpt: 'Como Deus transforma um fugitivo em libertador e o que a sarça que ardia sem se consumir revela sobre a presença divina.', meta: 'Texto Base: Êxodo 3:1-14' },
+  { link: '/carta-galatas-liberdade-crista-estudo-completo', image: '/galatas.webp', category: 'Estudos Bíblicos', title: 'A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça', excerpt: 'Aprenda como Paulo confrontou o legalismo que ameaçava sufocar o Evangelho e descubra a liberdade que só a graça oferece.', meta: 'Texto Base: Gálatas 5:1' },
+  { link: '/artigo/sermao-do-monte', image: '/sermao-do-monte.webp', category: 'Estudos Bíblicos', title: 'Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino', excerpt: 'Jesus estabeleceu os valores de um novo Reino e inverteu a lógica do mundo nas bem-aventuranças.', meta: 'Texto Base: Mateus 5:1-12' },
+  { link: '/silencio-deus-dificuldades-charles-spurgeon', image: '/silence_of_god.webp', category: 'Estudos Bíblicos', title: 'O Silêncio de Deus nas Dificuldades: Confiando no Caráter do Senhor', excerpt: 'Quando clamamos e parecemos não ouvir resposta, devemos confiar no caráter revelado do Senhor acima dos sentimentos.', meta: 'Texto Base: Jó 42:2' },
+  { link: '/doutrina-eleicao-incondicional-efesios-romanos', image: '/eleicao.webp', category: 'Teologia', title: 'A Doutrina da Eleição Incondicional', excerpt: 'Entenda uma das doutrinas centrais da teologia reformada: a escolha soberana de Deus antes da fundação do mundo.', meta: 'Texto Base: Efésios 1:4-5' },
+  { link: '/trindade-um-so-deus-tres-pessoas-estudo-completo', image: '/trindade.webp', category: 'Dogmática', title: 'A Trindade: Um Só Deus em Três Pessoas', excerpt: 'Mergulhe no mistério central da fé cristã: como o Pai, o Filho e o Espírito Santo são um só Deus em três Pessoas distintas.', meta: 'Texto Base: Mateus 28:19' },
+  { link: '/santificacao-obra-vida-inteira-estudo', image: '/santificacao.webp', category: 'Teologia', title: 'Santificação: Uma Obra de Uma Vida Inteira', excerpt: 'Descubra por que a santificação não acontece da noite para o dia e como Deus nos transforma progressivamente à imagem de Cristo.', meta: 'Texto Base: 1 Tessalonicenses 4:3' },
+];
+
+const legacyPersonagensBiblicos = [
+  { link: '/elias-jornada-completa-profeta-de-fogo-gileade-carro-de-fogo', image: '/elias_fogo_ceu.webp', category: 'Personagens Bíblicos', title: 'Elias: A Jornada Completa do Profeta de Fogo — De Gileade ao Carro de Fogo', excerpt: 'Origem, milagres, momentos de esgotamento, legado e as promessas que apontam para Cristo: a história do profeta Elias.', meta: 'Texto Base: 1 Reis 17-19; 2 Reis 2' },
+  { link: '/ana-mae-orou-chorou-gerou-profeta-samuel', image: '/ana_orando.webp', category: 'Personagens Bíblicos', title: 'Ana: A Mãe que Orou, Chorou e Gerou um Profeta', excerpt: 'Conheça a mulher que transformou lágrimas em oração e dor em propósito, entregando seu filho ao serviço do Senhor.', meta: 'Texto Base: 1 Samuel 1:10-20' },
+  { link: '/ester-rainha-salvou-povo-deus-age-sombras', image: '/ester_rainha.webp', category: 'Personagens Bíblicos', title: 'Ester: A Rainha que Salvou um Povo', excerpt: 'Descubra como uma jovem judia chegou ao trono persa e arriscou a vida para salvar seu povo da destruição.', meta: 'Texto Base: Ester 4:14' },
+  { link: '/pastor-conquistou-trono-jornada-davi-belem-jerusalem', image: '/davi_pastor.webp', category: 'Personagens Bíblicos', title: 'O Pastor que Conquistou um Trono: A Jornada de Davi', excerpt: 'Dos campos de Belém ao trono de Jerusalém: fé, quedas, arrependimento e a aliança que aponta para Cristo.', meta: 'Texto Base: 1 Samuel 16' },
+  { link: '/paulo-tarso-apostolo-nacoes', image: '/paulo_de_tarso.webp', category: 'Personagens Bíblicos', title: 'Paulo de Tarso: O Perseguidor Chamado para Ser Apóstolo das Nações', excerpt: 'Conheça a história do homem que respirava ameaças e foi transformado pelo encontro com Cristo na estrada de Damasco.', meta: 'Texto Base: Atos 9:15' },
+  { link: '/samuel-profeta-voz-deus-trevas-israel', image: '/samuel_profeta.webp', category: 'Personagens Bíblicos', title: 'Samuel: O Profeta que Foi a Voz de Deus nas Trevas de Israel', excerpt: 'Entenda como um menino consagrado desde o ventre se tornou a voz profética que guiou Israel em seus dias mais sombrios.', meta: 'Texto Base: 1 Samuel 3:10' },
+  { link: '/jo-homem-perdeu-tudo-soberania-divina', image: '/jo_patriarca.webp', category: 'Personagens Bíblicos', title: 'Jó: O Homem que Perdeu Tudo, Mas Não Perdeu a Deus', excerpt: 'Aprenda com Jó como manter a fé firme quando tudo desmorona e a soberania de Deus parece silenciosa.', meta: 'Texto Base: Jó 1:21' },
+];
+
+const legacyDevocionais = [
+  { link: '/ah-jesus-coracao-igual-ao-teu-analise-biblica-julliany-souza', image: '/worship_hero.webp', category: 'Devocionais', title: 'Ah Jesus, Coração Igual ao Teu: Análise Bíblica da Canção', excerpt: 'O que a Bíblia diz sobre o pedido de ter um coração parecido com o de Jesus.', meta: 'Texto Base: Filipenses 2:5' },
+  { link: '/5-sinais-biblicos-presenca-anjos-sua-casa-ministerio-invisivel', image: '/presenca_anjos.webp', category: 'Devocionais', title: '5 Sinais Bíblicos da Presença dos Anjos em Sua Casa', excerpt: 'Descubra como as Escrituras revelam o cuidado providencial de Deus através de seus mensageiros celestiais.', meta: 'Texto Base: Salmo 34:7' },
+  { link: '/antes-ler-comentario-pensar-por-si-mesmo-estudo-biblico', image: '/estudo_biblico_reflexao.webp', category: 'Devocionais', title: 'Antes de Ler o Comentário: Pensar por Si Mesmo ao Estudar a Bíblia', excerpt: 'Um chamado para resgatar a responsabilidade pessoal no estudo das Escrituras e usar ativamente a mente que Deus nos deu.', meta: 'Texto Base: Salmo 1:2' },
+  { link: '/meus-planos-e-a-graca-de-deus-arquiteto-do-lar', image: '/arquiteto_do_lar.webp', category: 'Devocionais', title: 'Meus Planos e a Graça de Deus: O Arquiteto do Lar', excerpt: 'Em todos os nossos planos familiares, é a graça de Deus que nos dirige e nos capacita a avançar.', meta: 'Texto Base: Salmo 127:1' },
+  { link: '/artigo/sermao-do-monte', image: '/sermao-do-monte.webp', category: 'Devocionais', title: 'Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino', excerpt: 'Jesus estabeleceu os valores de um novo Reino e inverteu a lógica do mundo nas bem-aventuranças.', meta: 'Texto Base: Mateus 5:1-12' },
+  { link: '/silencio-deus-dificuldades-charles-spurgeon', image: '/silence_of_god.webp', category: 'Devocionais', title: 'O Silêncio de Deus nas Dificuldades: Confiando no Caráter do Senhor', excerpt: 'Quando clamamos e parecemos não ouvir resposta, devemos confiar no caráter revelado do Senhor acima dos sentimentos.', meta: 'Texto Base: Jó 42:2' },
+];
+
+const legacyNoticias = [
+  { link: '/teologia-prosperidade-vs-miseria-equilibrio-biblico', image: '/prosperidade_vs_miseria.webp', category: 'Notícias', title: 'Teologia da Prosperidade vs. Teologia da Miséria: Encontrando o Equilíbrio Bíblico', excerpt: 'Como combater o erro da prosperidade sem romantizar a pobreza e negar o ensino bíblico sobre provisão e mordomia.', meta: 'Análise Teológica: Provisão & Equilíbrio' },
+  { link: '/ipb-debate-veto-movimento-legendarios-origem-preocupacoes-teologicas', image: '/ipb_legendarios.webp', category: 'Notícias', title: 'Igreja Presbiteriana do Brasil Debate Veto ao Movimento Legendários', excerpt: 'Supremo Concílio analisa documento que recomenda não participação no projeto voltado para homens.', meta: 'Igreja & Discernimento' },
+  { link: '/israel-celebrara-2-mil-anos-batismo-jesus-2030-rio-jordao', image: '/batismo_jesus_2030.webp', category: 'Notícias', title: 'Israel Celebrará 2 Mil Anos do Batismo de Jesus em 2030', excerpt: 'Governo israelense anuncia força-tarefa para preparar celebrações históricas no rio Jordão.', meta: 'Mundo Cristão' },
+  { link: '/14-estrelas-copa-mundo-2026-seguem-jesus-jogadores-cristaos', image: '/copa_mundo_fe.webp', category: 'Notícias', title: '14 Estrelas da Copa do Mundo 2026 que Seguem Jesus', excerpt: 'Conheça atletas que falam abertamente sobre sua fé cristã na maior competição do futebol mundial.', meta: 'Fé & Esporte' },
+];
+
+function buildCategoryItems(categoria, legacyList = []) {
+  const fromRegistry = novosArtigos
+    .filter((a) => a.category === categoria)
+    .map((a) => ({
+      link: a.link,
+      image: a.image,
+      category: a.category,
+      title: a.title,
+      excerpt: a.excerpt,
+      meta: a.dateText || a.textoBase,
+    }));
+  return [...fromRegistry, ...legacyList];
+}
 
 // Artigos recentes (antes estavam presos por engano dentro do componente de comentários)
 function App({ ssrPath } = {}) {
@@ -709,286 +791,15 @@ function App({ ssrPath } = {}) {
               <RelatedArticles currentLink="/artigo/sermao-do-monte" category="Estudos Bíblicos" />
            </main>
         ) : isEstudosBiblicos ? (
-          <main className="section-mb">
-            <div className="section-title">
-              <h1 className="section-title-h1">Estudos Bíblicos</h1>
-            </div>
-            <div className="grid-2" style={{marginTop: '2rem'}}>
-              <NovosArtigosCards categoria="Estudos Bíblicos" itemClass="grid-2-item" />
-
-              <div className="grid-2-item">
-                <a href="/amor-aos-inimigos-chamado-radical-jesus-sermao-monte-mateus-5-43-48" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/amor_aos_inimigos.webp" alt="O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Como amar quem nos persegue não é emoção, mas ação — e por que esse mandamento revela a maturidade espiritual e o testemunho do Reino.</p>
-                  <div className="meta">📖 <strong>Sermão do Monte:</strong> Mateus 5:43-48 &amp; JesusCopy</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/o-que-nao-e-discipulado-3-erros-distorcem-chamado-jesus" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/discipulado_3_erros.webp" alt="O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Como o conceito bíblico de fazer discípulos foi sequestrado por métodos humanos — e como voltar ao modelo de Cristo.</p>
-                  <div className="meta">📖 <strong>Formação Cristã:</strong> Mateus 28:19-20 &amp; JesusCopy</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/cuidado-com-que-deus-desaprova-7-atitudes-proverbios-6" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/proverbios_6_deus_desaprova.webp" alt="Cuidado com o que Deus Desaprova (Provérbios 6)" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Cuidado com o que Deus Desaprova: As 7 Atitudes que o Senhor Detesta</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Um alerta urgente sobre maldade, perversidade e as atitudes sutis que destroem relacionamentos e desagradam ao Senhor.</p>
-                  <div className="meta">📖 <strong>Sabedoria Bíblica:</strong> Discernimento &amp; Provérbios 6</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/batismo-infantil-certo-confianca-em-cristo-vs-ritual" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/batismo_infantil_certo.webp" alt="Batismo Infantil é Certo?" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Batismo Infantil é Certo? A Confiança em Cristo vs. A Confiança no Ritual</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Uma análise de Gálatas 5 sobre a perigosa tendência de depositar fé em rituais, nascimentos ou tradições, em vez de exclusivamente em Jesus.</p>
-                  <div className="meta">📖 <strong>Análise Teológica:</strong> Sola Fide &amp; Batismo</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/salvacao-nao-se-perde-advertencias-paulo-galatas-5" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/salvacao_nao_se_perde.webp" alt="Salvação Não Se Perde" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Salvação Não Se Perde: Entendendo as Advertências de Paulo em Gálatas 5</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Como a doutrina da perseverança dos santos se harmoniza com as severas advertências bíblicas contra a apostasia.</p>
-                  <div className="meta">📖 <strong>Teologia Reformada:</strong> Perseverança &amp; Segurança Eterna</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/como-saber-vontade-de-deus-3-principios-praticos" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/vontade_de_deus.webp" alt="Vontade de Deus" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Como Saber a Vontade de Deus: 3 Princípios Práticos</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Pare de romantizar e descubra como natureza, oportunidades e necessidades ao seu redor revelam o que Deus tem para você.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Salmo 139:13-14</div>
-                </a>
-              </div>
-
-
-              <div className="grid-2-item">
-                <a href="/seja-seu-sim-sim-verdade-radical-jesus-integridade-juramentos" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/sim_sim_nao_nao.webp" alt="A Verdade Radical de Jesus" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>'Seja o Seu Sim, Sim': A Verdade Radical de Jesus sobre Integridade</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>No Sermão do Monte, Cristo desmascara a hipocrisia e chama seus discípulos a viver com integridade absoluta.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Mateus 5:33-37</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/5-sinais-biblicos-identificar-falsos-lideres-discernimento" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/falsos_lideres.webp" alt="5 Sinais Bíblicos para Identificar Falsos Líderes" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>5 Sinais Bíblicos para Identificar Falsos Líderes: Discernimento em Tempos de Engano</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como desenvolver audição espiritual para distinguir a voz do Bom Pastor das imitações terrenas.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Mateus 7:15-20</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/5-tipos-pessoas-biblia-orienta-nao-ajudar-limites-saudaveis" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/limites_biblicos.webp" alt="5 Tipos de Pessoas que a Bíblia Orienta Não Ajudar" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>5 Tipos de Pessoas que a Bíblia Orienta Não Ajudar: Limites Saudáveis</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como estabelecer fronteiras bíblicas sem perder o amor e como discernir entre ajudar e habilitar.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Mateus 10:16</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/proverbios-prosperidade-financeira-sabedoria-mordomia-contentamento" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/proverbios_financas.webp" alt="Provérbios e a Prosperidade Financeira" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Provérbios e a Prosperidade Financeira: Sabedoria Bíblica</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como os princípios de Salomão redefinem riqueza, dívidas e generosidade à luz do Reino.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Provérbios 10:22</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/papel-da-mae-segundo-a-biblia-estudo-completo" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/maternidade_biblica.webp" alt="O Papel da Mãe Segundo a Bíblia" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Papel da Mãe Segundo a Bíblia: Fundamentos e Exemplos</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como as Escrituras redefinem a maternidade não como busca por perfeição, mas como presença fiel e ensino intencional.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Deuteronômio 6</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/multidao-oposicao-ou-discipulo-quem-segue-jesus-marcos-3" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/marcos3_discipulos.webp" alt="Multidão, Oposição ou Discípulo?" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Multidão, Oposição ou Discípulo? Quem Realmente Segue a Jesus em Marcos 3</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra por que estar perto de Jesus nem sempre significa segui-Lo de verdade. Uma análise que desafia sua postura diante do Mestre.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Marcos 3</div>
-                </a>
-              </div>
-              <div className="grid-2-item">
-                <a href="/para-onde-vai-alma-cristao-apos-morte-estado-intermediario-ressurreicao" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/estado_intermediario.webp" alt="Para Onde Vai a Alma do Cristão Após a Morte?" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Para Onde Vai a Alma do Cristão Após a Morte? O Estado Intermediário</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Entenda o que as Escrituras realmente ensinam sobre o destino da alma entre a morte e a ressurreição final.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> 1 Tessalonicenses 4</div>
-                </a>
-              </div>
-              <div className="grid-2-item">
-                <a href="/cinco-solas-relevancia-hoje-reforma-protestante" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/cinco_solas.webp" alt="As Cinco Solas e Sua Relevância Hoje" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>As Cinco Solas e Sua Relevância Hoje: Os Pilares da Reforma que Ainda Transformam Vidas</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Conheça os cinco pilares que sacudiram a cristandade no século XVI e entenda por que continuam moldando a fé bíblica até hoje.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Efésios 2:8</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/artigo/sarca-ardente" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/sarca-ardente.webp" alt="A Sarça Ardente" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como Deus transforma um fugitivo em libertador e o que a sarça que ardia sem se consumir revela sobre a presença divina.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Gálatas 5:1</div>
-                </a>
-              </div>
-            </div>
-
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-
-              <div className="grid-3-item">
-                <a href="/carta-galatas-liberdade-crista-estudo-completo" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/galatas.webp" alt="A Carta aos Gálatas e a Liberdade Cristã" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>A Carta aos Gálatas e a Liberdade Cristã: O Evangelho da Graça Contra o Legalismo</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Aprenda como Paulo confrontou o legalismo que ameaçava sufocar o Evangelho e descubra a liberdade que só a graça pode oferecer.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 3:10</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/artigo/sermao-do-monte" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/sermao-do-monte.webp" alt="Sermão do Monte" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Jesus estabeleceu a constituição de um novo Reino e inverteu a lógica do mundo...</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Efésios 2:8</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/silencio-deus-dificuldades-charles-spurgeon" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/silence_of_god.webp" alt="O Silêncio de Deus nas Dificuldades" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Silêncio de Deus nas Dificuldades: Confiando no Caráter Revelado do Senhor</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Quando clamamos e parecemos não ouvir resposta, devemos confiar no caráter revelado do Senhor ao invés de nossos sentimentos...</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Jó 42:2</div>
-                </a>
-              </div>
-            </div>
-
-            <div className="grid-2" style={{marginTop: '2rem'}}>
-
-              <div className="grid-2-item">
-                <a href="/doutrina-eleicao-incondicional-efesios-romanos" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/eleicao.webp" alt="A Doutrina da Eleição Incondicional" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>A Doutrina da Eleição Incondicional</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Entenda uma das doutrinas mais debatidas da teologia reformada: a escolha soberana de Deus antes da fundação do mundo.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Romanos 1:17</div>
-                </a>
-              </div>
-            </div>
-
-            <div className="grid-2" style={{marginTop: '2rem'}}>
-              <div className="grid-2-item">
-                <a href="/trindade-um-so-deus-tres-pessoas-estudo-completo" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/trindade.webp" alt="A Trindade: Um só Deus em Três Pessoas" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>A Trindade: Um só Deus em Três Pessoas</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Mergulhe no mistério central da fé cristã: como o Pai, o Filho e o Espírito Santo são um só Deus em três Pessoas distintas.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Gênesis 1</div>
-                </a>
-              </div>
-
-              <div className="grid-2-item">
-                <a href="/santificacao-obra-vida-inteira-estudo" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/santificacao.webp" alt="Santificação: Uma obra de uma vida inteira" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Santificação: Uma obra de uma vida inteira</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra por que a santificação não acontece da noite para o dia e como Deus nos transforma progressivamente à imagem de Cristo.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Filipenses 4:19</div>
-                </a>
-              </div>
-            </div>
-          </main>
+          <CategoryMagazinePage
+            title="Estudos Bíblicos"
+            items={buildCategoryItems('Estudos Bíblicos', legacyEstudosBiblicos)}
+          />
         ) : isPersonagensBiblicos ? (
-          <main className="section-mb">
-            <div className="section-title">
-              <h1 className="section-title-h1">Personagens Bíblicos</h1>
-            </div>
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-
-              <div className="grid-3-item">
-                <a href="/elias-jornada-completa-profeta-de-fogo-gileade-carro-de-fogo" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/elias_fogo_ceu.webp" alt="Elias: A Jornada Completa do Profeta de Fogo" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Elias: A Jornada Completa do Profeta de Fogo — De Gileade ao Carro de Fogo</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Origem, milagres, depressão, legado e as promessas que apontam para Cristo: a história do homem que não viu a morte.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> 1 Reis 17-19; 2 Reis 2</div>
-                </a>
-              </div>
-              
-              <div className="grid-3-item">
-                <a href="/ana-mae-orou-chorou-gerou-profeta-samuel" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/ana_orando.webp" alt="Ana: A Mãe que Orou, Chorou e Gerou um Profeta" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Ana: A Mãe que Orou, Chorou e Gerou um Profeta</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Conheça a mulher que transformou lágrimas em oração e dor em propósito, entregando seu filho ao serviço do Senhor.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Ester 4:14</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/ester-rainha-salvou-povo-deus-age-sombras" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/ester_rainha.webp" alt="Rainha Ester" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Ester: A Rainha que Salvou um Povo</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Descubra como uma jovem judia chegou ao trono persa e arriscou a vida para salvar seu povo da destruição.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 1</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/pastor-conquistou-trono-jornada-davi-belem-jerusalem" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/davi_pastor.webp" alt="O Pastor que Conquistou um Trono" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Pastor que Conquistou um Trono: A Jornada de Davi</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Do Curral de Belém ao Palácio de Jerusalém.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 16</div>
-                </a>
-              </div>
-
-            </div>
-
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-              
-              <div className="grid-3-item">
-                <a href="/paulo-tarso-apostolo-nacoes" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/paulo_de_tarso.webp" alt="Paulo de Tarso" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Paulo de Tarso: O Perseguidor Chamado para Ser Apóstolo das Nações</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Conheça a história do homem que respirava ameaças e foi transformado pelo encontro com Cristo na estrada de Damasco.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Hebreus 11</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/samuel-profeta-voz-deus-trevas-israel" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/samuel_profeta.webp" alt="Samuel: O Profeta" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Samuel: O Profeta que Foi a Voz de Deus nas Trevas de Israel</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Entenda como um menino consagrado desde o ventre se tornou a voz profética que guiou Israel em seus dias mais sombrios.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Hebreus 11</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/jo-homem-perdeu-tudo-soberania-divina" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/jo_patriarca.webp" alt="Jó: O Patriarca" className="img-ph" loading="lazy" style={{objectFit: 'cover'}} />
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Jó: O Homem que Perdeu Tudo, Mas Não Perdeu a Deus</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px'}}>Aprenda com Jó como manter a fé inabalável quando tudo desmorona e a soberania de Deus parece silenciosa.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Hebreus 11</div>
-                </a>
-              </div>
-
-            </div>
-          </main>
+          <CategoryMagazinePage
+            title="Personagens Bíblicos"
+            items={buildCategoryItems('Personagens Bíblicos', legacyPersonagensBiblicos)}
+          />
         ) : isEliasProfetaDeFogo ? (
           <main className="article-content section-mb">
              <Breadcrumb category="Personagens Bíblicos" categoryLink="/personagens-biblicos" title="Elias: O Profeta de Fogo" />
@@ -1829,66 +1640,16 @@ function App({ ssrPath } = {}) {
            </main>
 
         ) : isNoticias ? (
-          <main className="section-mb">
-            <div className="section-title">
-              <h1 className="section-title-h1">Notícias</h1>
-            </div>
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-
-              <div className="grid-3-item">
-                <a href="/teologia-prosperidade-vs-miseria-equilibrio-biblico" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/prosperidade_vs_miseria.webp" alt="Teologia da Prosperidade vs Teologia da Miséria" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>NOTÍCIAS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Teologia da Prosperidade vs. Teologia da Miséria: Encontrando o Equilíbrio Bíblico</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Como combater o erro da prosperidade sem romantizar a pobreza e negar promessas bíblicas de provisão.</p>
-                  <div className="meta">📖 <strong>Análise Teológica:</strong> Provisão &amp; Equilíbrio</div>
-                </a>
+          <CategoryMagazinePage
+            title="Notícias"
+            items={buildCategoryItems('Notícias', legacyNoticias)}
+            footerNote={
+              <div style={{marginTop: '3rem', textAlign: 'center', color: '#595959', fontSize: '0.95rem'}}>
+                <p>📍 <strong>Soli Deo Gloria Portal Teológico</strong></p>
+                <p>✉️ E-mail oficial: contato@sdgloria.com.br</p>
               </div>
-
-
-              <div className="grid-3-item">
-                <a href="/ipb-debate-veto-movimento-legendarios-origem-preocupacoes-teologicas" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/ipb_legendarios.webp" alt="Discernimento à luz das Escrituras" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>NOTÍCIAS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Igreja Presbiteriana do Brasil Debate Veto ao Movimento Legendários</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Supremo Concílio analisa documento que recomenda não participação no projeto voltado para homens.</p>
-                  <div style={{marginTop: '15px', color: '#722F37', fontWeight: 'bold', fontSize: '0.9rem'}}>
-                    → Ler Notícia
-                  </div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/israel-celebrara-2-mil-anos-batismo-jesus-2030-rio-jordao" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/batismo_jesus_2030.webp" alt="Batismo de Jesus" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>NOTÍCIAS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Israel Celebrará 2 Mil Anos do Batismo de Jesus em 2030</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Governo israelense anuncia força-tarefa para preparar celebrações no rio Jordão.</p>
-                  <div style={{marginTop: '15px', color: '#722F37', fontWeight: 'bold', fontSize: '0.9rem'}}>
-                    → Ler Notícia
-                  </div>
-                </a>
-              </div>
-              
-              <div className="grid-3-item">
-                <a href="/14-estrelas-copa-mundo-2026-seguem-jesus-jogadores-cristaos" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/copa_mundo_fe.webp" alt="14 Estrelas da Copa do Mundo 2026" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>NOTÍCIAS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>14 Estrelas da Copa do Mundo 2026 que Seguem Jesus</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Conheça os atletas que entram na maior competição do futebol mundial para exaltar o nome de Cristo</p>
-                  <div style={{marginTop: '15px', color: '#722F37', fontWeight: 'bold', fontSize: '0.9rem'}}>
-                    → Ler Artigo
-                  </div>
-                </a>
-              </div>
-
-            </div>
-            
-            <div style={{marginTop: '3rem', textAlign: 'center', color: '#666', fontSize: '0.95rem'}}>
-              <p>📍 <strong>Soli Deo Gloria Portal Teológico</strong></p>
-              <p>✉️ E-mail oficial: contato@sdgloria.com.br</p>
-            </div>
-          </main>
+            }
+          />
         ) : isContato ? (
           <main className="section-mb" style={{maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem'}}>
             <div className="section-title" style={{textAlign: 'center', marginBottom: '2rem'}}>
@@ -1963,28 +1724,16 @@ function App({ ssrPath } = {}) {
             </div>
           </main>
         ) : isAtividadesInfantis ? (
-          <main className="section-mb">
-            <div className="section-title">
-              <h1 className="section-title-h1">Atividades Bíblicas Infantis</h1>
-            </div>
-            <p style={{marginTop: '1rem', lineHeight: '1.7'}}>Ideias para pais e responsáveis ensinarem a Bíblia às crianças em casa: histórias, atividades de colorir e de montar, versículos para memorizar, oração e devocional em família.</p>
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-              <NovosArtigosCards categoria="Atividades Bíblicas Infantis" />
-            </div>
-          </main>
+          <CategoryMagazinePage
+            title="Atividades Bíblicas Infantis"
+            subtitle="Ideias para pais e responsáveis ensinarem a Bíblia às crianças em casa: histórias, atividades de colorir e de montar, versículos para memorizar, oração e devocional em família."
+            items={buildCategoryItems('Atividades Bíblicas Infantis')}
+          />
         ) : isTestemunhos ? (
-          <main className="section-mb">
-            <div className="section-title">
-              <h1 className="section-title-h1">Testemunhos</h1>
-            </div>
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-              <NovosArtigosCards categoria="Testemunhos" />
-
-              
-
-
-            </div>
-          </main>
+          <CategoryMagazinePage
+            title="Testemunhos"
+            items={buildCategoryItems('Testemunhos')}
+          />
                                                                                         ) : isProverbios6DeusDesaprova ? (
           <main className="article-content section-mb">
              <Breadcrumb category="Estudos Bíblicos" categoryLink="/estudos-biblicos" title="7 Atitudes que o Senhor Detesta" />
@@ -3437,69 +3186,10 @@ function App({ ssrPath } = {}) {
            </main>
 
         ) : isDevocionais ? (
-          <main className="section-mb">
-            <div className="section-title" style={{marginBottom: '2rem'}}>
-              <h1 className="section-title-h1">Devocionais</h1>
-            </div>
-            <div className="grid-3" style={{marginTop: '2rem'}}>
-              <NovosArtigosCards categoria="Devocionais" />
-
-              <div className="grid-3-item">
-                <a href="/ah-jesus-coracao-igual-ao-teu-analise-biblica-julliany-souza" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/worship_hero.webp" alt="Ah Jesus, Coração Igual ao Teu" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Ah Jesus, Coração Igual ao Teu: Análise Bíblica da Canção</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>O que a Bíblia diz sobre o pedido de ter um coração parecido com o de Jesus.</p>
-                </a>
-              </div>
-
-
-              <div className="grid-3-item">
-                <a href="/5-sinais-biblicos-presenca-anjos-sua-casa-ministerio-invisivel" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/presenca_anjos.webp" alt="Presença dos Anjos" className="img-ph" loading="lazy" style={{objectFit: 'cover', aspectRatio: '16/9'}} />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>5 Sinais Bíblicos da Presença dos Anjos em Sua Casa</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Descubra como as Escrituras revelam o cuidado sobrenatural de Deus através de seus mensageiros celestiais.</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Salmo 34:7</div>
-                </a>
-              </div>
-
-              <div className="grid-3-item">
-                <a href="/antes-ler-comentario-pensar-por-si-mesmo-estudo-biblico" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/estudo_biblico_reflexao.webp" alt="Antes de Ler o Comentário" className="img-ph" loading="lazy" />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Antes de Ler o Comentário: Pensar por Si Mesmo ao Estudar a Bíblia</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Um chamado para resgatar a responsabilidade pessoal no estudo das Escrituras e usar ativamente a mente que Deus nos deu.</p>
-                </a>
-              </div>
-              <div className="grid-3-item">
-                <a href="/meus-planos-e-a-graca-de-deus-arquiteto-do-lar" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/arquiteto_do_lar.webp" alt="Meus Planos e a Graça de Deus" className="img-ph" loading="lazy" />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Meus Planos e a Graça de Deus</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Deus, Arquiteto do lar — Em tudo isso, porém, é a graça de Deus que nos dirige e nos capacita a avançar.</p>
-                </a>
-              </div>
-              <div className="grid-3-item">
-                <a href="/artigo/sermao-do-monte" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/sermao-do-monte.webp" alt="Sermão do Monte" className="img-ph" loading="lazy" />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>Sermão do Monte: As Bem-Aventuranças e a Nova Constituição do Reino</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Jesus estabeleceu a constituição de um novo Reino e inverteu a lógica do mundo...</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Romanos 1:17</div>
-                </a>
-              </div>
-              <div className="grid-3-item">
-                <a href="/silencio-deus-dificuldades-charles-spurgeon" style={{textDecoration: 'none', color: 'inherit'}}>
-                  <img src="/silence_of_god.webp" alt="O Silêncio de Deus" className="img-ph" loading="lazy" />
-                  <span className="cat-tag" style={{display: 'inline-block', marginBottom: '8px', marginTop: '12px'}}>DEVOCIONAIS</span>
-                  <h3 style={{fontSize: '1.1rem', marginBottom: '8px', lineHeight: '1.4'}}>O Silêncio de Deus nas Dificuldades: Confiando no Caráter Revelado do Senhor</h3>
-                  <p style={{fontSize: '0.9rem', color: '#666', marginTop: '8px', marginBottom: '12px'}}>Quando clamamos e parecemos não ouvir resposta, devemos confiar no caráter revelado do Senhor ao invés de nossos sentimentos...</p>
-                  <div className="meta">📖 <strong>Texto Base:</strong> Jó 42:2</div>
-                </a>
-              </div>
-            </div>
-          </main>
+          <CategoryMagazinePage
+            title="Devocionais"
+            items={buildCategoryItems('Devocionais', legacyDevocionais)}
+          />
         ) : isTrindade ? (
           <main className="article-content section-mb">
              <Breadcrumb category="Estudos Bíblicos" categoryLink="/estudos-biblicos" title="A Trindade" />
