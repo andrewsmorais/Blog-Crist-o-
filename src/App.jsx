@@ -7465,6 +7465,9 @@ function App({ ssrPath } = {}) {
                     <div className="split-card-content">
                       <h3>O Amor aos Inimigos: O Chamado Radical de Jesus no Sermão do Monte</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Mateus 5:44</div>
+                      <p>
+                        Como amar quem nos persegue não é emoção, mas ação — e por que esse mandamento revela a maturidade espiritual e o testemunho do Reino.
+                      </p>
                     </div>
                   </a>
                 </div>
@@ -7474,6 +7477,9 @@ function App({ ssrPath } = {}) {
                     <div className="split-card-content">
                       <h3>O Que NÃO É Discipulado: 3 Erros que Distorcem o Chamado de Jesus</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Mateus 28:19-20</div>
+                      <p>
+                        Como o conceito bíblico de fazer discípulos foi sequestrado por métodos humanos — e como voltar ao modelo de Cristo.
+                      </p>
                     </div>
                   </a>
                 </div>
@@ -7483,6 +7489,9 @@ function App({ ssrPath } = {}) {
                     <div className="split-card-content">
                       <h3>A Sarça Ardente: Quando Deus Encontrou Moisés no Deserto</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> Gálatas 5:1</div>
+                      <p>
+                        Como Deus transforma um fugitivo em libertador e o que a sarça que ardia sem se consumir revela sobre a presença divina.
+                      </p>
                     </div>
                   </a>
                 </div>
@@ -7492,6 +7501,9 @@ function App({ ssrPath } = {}) {
                     <div className="split-card-content">
                       <h3>Ester: A Rainha que Salvou um Povo</h3>
                       <div className="meta">📖 <strong>Texto Base:</strong> 1 Samuel 1</div>
+                      <p>
+                        Como uma jovem judia chegou ao trono persa e arriscou a vida para salvar seu povo da destruição, revelando a providência de Deus.
+                      </p>
                     </div>
                   </a>
                 </div>
