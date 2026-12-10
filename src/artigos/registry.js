@@ -20,7 +20,7 @@ export const novosArtigos = Object.entries(modules)
       ...mod.meta,
       slug,
       link: '/' + slug,
-      image: `/capas/${slug}.webp`,
+      image: mod.meta.image || `/capas/${slug}.webp`,
       Body: mod.default,
     };
   })
